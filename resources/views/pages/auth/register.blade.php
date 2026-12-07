@@ -1,79 +1,63 @@
-<x-layouts::auth.simple :title="__('Register')">
-    <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Create an account')" :description="__('Enter your details below to create your account')" />
+@extends('layouts.public')
 
-        <!-- Session Status -->
-        <x-auth-session-status class="text-center" :status="session('status')" />
+@section('title', 'Daftar')
 
-        @if ($teamInvitation)
-            <x-team-invitation-alert :invitation="$teamInvitation" :action="__('Register')" />
-        @endif
+@section('content')
 
-        <form method="POST" action="{{ route('register.store') }}" class="flex flex-col gap-6">
-            @csrf
-            <!-- Name -->
-            <flux:input
-                name="name"
-                :label="__('Name')"
-                :value="old('name')"
-                type="text"
-                required
-                autofocus
-                autocomplete="name"
-                :placeholder="__('Full name')"
-            />
+<div class="text-center">
+    <h1 class="text-4xl font-bold">Buat Akun Laundrycare</h1>
+    <p class="mt-3 text-neutral-500">Daftar untuk mulai memesan layanan laundry dan cuci sepatu.</p>
+</div>
 
-            <!-- Email Address -->
-            <flux:input
-                name="email"
-                :label="__('Email address')"
-                :value="old('email')"
-                type="email"
-                required
-                autocomplete="email"
-                placeholder="email@example.com"
-            />
+<form method="POST" action="{{ route('register.store') }}" class="card mx-auto mt-10 max-w-md space-y-5">
+    @csrf
 
-            <!-- Password -->
-            <flux:input
-                name="password"
-                :label="__('Password')"
-                type="password"
-                required
-                autocomplete="new-password"
-                :placeholder="__('Password')"
-                passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
-                viewable
-            />
-
-            <!-- Confirm Password -->
-            <flux:input
-                name="password_confirmation"
-                :label="__('Confirm password')"
-                type="password"
-                required
-                autocomplete="new-password"
-                :placeholder="__('Confirm password')"
-                passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
-                viewable
-            />
-
-            <div class="flex items-center justify-end">
-                <flux:button type="submit" variant="primary" class="w-full" data-test="register-user-button">
-                    {{ __('Create account') }}
-                </flux:button>
-            </div>
-        </form>
-
-        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
-            <span>{{ __('Already have an account?') }}</span>
-            <flux:link
-                :href="$teamInvitation ? route('login', ['invitation' => $teamInvitation['code']]) : route('login')"
-                data-test="team-invitation-login-link"
-                wire:navigate
-            >
-                {{ __('Log in') }}
-            </flux:link>
-        </div>
+    <div>
+        <label for="name" class="mb-1 block text-sm font-medium">Nama Lengkap</label>
+        <input id="name" type="text" name="name" required autofocus autocomplete="name"
+               value="{{ old('name') }}" placeholder="Nama lengkap"
+               class="w-full rounded-lg border border-neutral-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
+        @error('name')
+            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
     </div>
-</x-layouts::auth.simple>
+
+    <div>
+        <label for="email" class="mb-1 block text-sm font-medium">Email</label>
+        <input id="email" type="email" name="email" required autocomplete="email"
+               value="{{ old('email') }}" placeholder="nama@email.com"
+               class="w-full rounded-lg border border-neutral-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
+        @error('email')
+            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div>
+        <label for="password" class="mb-1 block text-sm font-medium">Password</label>
+        <input id="password" type="password" name="password" required autocomplete="new-password"
+               placeholder="Password"
+               class="w-full rounded-lg border border-neutral-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
+        @error('password')
+            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div>
+        <label for="password_confirmation" class="mb-1 block text-sm font-medium">Konfirmasi Password</label>
+        <input id="password_confirmation" type="password" name="password_confirmation" required
+               autocomplete="new-password" placeholder="Ulangi password"
+               class="w-full rounded-lg border border-neutral-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
+    </div>
+
+    <button type="submit"
+            class="w-full rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white transition hover:bg-blue-700">
+        Daftar
+    </button>
+
+    <p class="text-center text-sm text-neutral-600">
+        Sudah punya akun?
+        <a href="{{ route('login') }}" class="font-semibold text-blue-600 hover:underline">Login</a>
+    </p>
+</form>
+
+@endsection
