@@ -38,6 +38,20 @@
             {{-- Tahapan status --}}
             <div class="mt-4 grid grid-cols-4 gap-2 text-center text-xs font-semibold">
                 @foreach ($langkah as $kunci => $label)
+                @if ($order->photos->isNotEmpty())
+    <div class="mt-4">
+        <p class="mb-2 text-sm font-semibold">Foto Progres</p>
+        <div class="grid grid-cols-3 gap-2">
+            @foreach ($order->photos as $photo)
+                <a href="{{ asset('storage/'.$photo->path) }}" target="_blank">
+                    <img src="{{ asset('storage/'.$photo->path) }}" alt="{{ $photo->keterangan }}"
+                         title="{{ $photo->keterangan }}"
+                         class="aspect-square w-full rounded-lg object-cover">
+                </a>
+            @endforeach
+        </div>
+    </div>
+@endif
                     <div class="rounded-lg px-2 py-2
                         {{ $loop->index <= $posisi ? 'bg-blue-600 text-white' : 'bg-neutral-100 text-neutral-400' }}">
                         {{ $label }}

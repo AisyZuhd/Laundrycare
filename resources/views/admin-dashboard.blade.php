@@ -22,6 +22,10 @@
                 <p class="text-sm text-neutral-500">Total Pesanan</p>
             </div>
             @foreach (['menunggu', 'diterima', 'diproses', 'selesai'] as $status)
+            <a href="{{ route('admin.photos.index', $order) }}"
+            class="rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white hover:bg-blue-700">
+            Foto
+            </a>
                 <div class="card text-center">
                     <p class="text-3xl font-bold">{{ $perStatus->get($status, 0) }}</p>
                     <p class="text-sm text-neutral-500">{{ ucfirst($status) }}</p>

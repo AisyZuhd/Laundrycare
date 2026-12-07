@@ -25,4 +25,9 @@ class Order extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function photos(): HasMany
+    {
+        return $this->hasMany(OrderPhoto::class)->latest();
+    }
 }
