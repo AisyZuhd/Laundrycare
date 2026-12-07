@@ -18,7 +18,7 @@ class OrderPhotoController extends Controller
     {
         $order->load('user', 'photos');
 
-        return view('admin-order-photos', ['order' => $order]);
+        return view('admin-order-photo', ['order' => $order]);
     }
 
     /**

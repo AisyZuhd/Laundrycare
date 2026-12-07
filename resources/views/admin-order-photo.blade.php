@@ -68,7 +68,7 @@
 </div>
 
 <p class="mt-8 text-center">
-    <a href="{{ url()->previous() }}" class="text-sm font-medium text-blue-600 hover:underline">&larr; Kembali</a>
+    <a href="{{ route('admin.dashboard') }}" class="text-sm font-medium text-blue-600 hover:underline">&larr; Kembali ke Dashboard</a>
 </p>
 
 @endsection

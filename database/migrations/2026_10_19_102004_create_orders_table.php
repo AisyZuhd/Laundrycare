@@ -6,30 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('orders', function (Blueprint $table) {
+        Schema::create('order_photos', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->string('kategori');
-            $table->string('layanan');
-            $table->unsignedInteger('jumlah');
-            $table->string('no_telepon');
-            $table->text('alamat');
-            $table->text('catatan')->nullable();
-            $table->string('status')->default('menunggu');
+            $table->foreignId('order_id')->constrained()->cascadeOnDelete();
+            $table->string('path');
+            $table->string('keterangan')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('orders');
+        Schema::dropIfExists('order_photos');
     }
 };
