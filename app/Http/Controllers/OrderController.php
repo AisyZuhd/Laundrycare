@@ -62,12 +62,16 @@ class OrderController extends Controller
     /**
      * READ (pelanggan): pesanan milik sendiri.
      */
-    public function myOrders(Request $request): View
-    {
-        $orders = $request->user()->orders()->latest()->get();
+public function myOrders(Request $request): View
+{
+    $orders = $request->user()
+        ->orders()
+        ->with('photos')
+        ->latest()
+        ->get();
 
-        return view('my-orders', ['orders' => $orders]);
-    }
+    return view('my-orders', ['orders' => $orders]);
+}
 
     /**
      * UPDATE: form edit pesanan (hanya saat status masih menunggu).
